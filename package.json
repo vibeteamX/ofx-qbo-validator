@@ -1,0 +1,55 @@
+{
+  "name": "ofx-qbo-validator",
+  "version": "1.0.0",
+  "description": "Zero-dependency offline validator and auto-repair CLI for QuickBooks .QBO, Quicken .QFX, and OFX 1.x/2.x bank statement files (diagnoses Error OL-221, INTU.BID, unescaped SGML, and duplicate FITIDs).",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs"
+    }
+  },
+  "bin": {
+    "ofx-qbo-validator": "./bin/ofx-qbo-validator.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "examples/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "demo": "node ./bin/ofx-qbo-validator.mjs ./examples/broken-ol221.qfx"
+  },
+  "keywords": [
+    "quickbooks",
+    "qbo",
+    "qfx",
+    "ofx",
+    "ol-221",
+    "intu-bid",
+    "bank-statement",
+    "accounting",
+    "bookkeeping",
+    "validator",
+    "cli",
+    "offline"
+  ],
+  "author": "LocalBankCSV Engineering <support@localbankcsv.com>",
+  "license": "MIT",
+  "homepage": "https://localbankcsv.com/qfx-reader",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vibeteamX/ofx-qbo-validator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/vibeteamX/ofx-qbo-validator/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
