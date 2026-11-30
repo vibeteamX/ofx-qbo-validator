@@ -12,7 +12,7 @@
     }
   },
   "bin": {
-    "ofx-qbo-validator": "./bin/ofx-qbo-validator.mjs"
+    "ofx-qbo-validator": "bin/ofx-qbo-validator.mjs"
   },
   "files": [
     "bin/",
@@ -44,7 +44,7 @@
   "homepage": "https://localbankcsv.com/qfx-reader",
   "repository": {
     "type": "git",
-    "url": "https://github.com/vibeteamX/ofx-qbo-validator.git"
+    "url": "git+https://github.com/vibeteamX/ofx-qbo-validator.git"
   },
   "bugs": {
     "url": "https://github.com/vibeteamX/ofx-qbo-validator/issues"
