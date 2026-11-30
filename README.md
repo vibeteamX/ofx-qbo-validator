@@ -1,5 +1,8 @@
 # ofx-qbo-validator
 
+[![npm version](https://img.shields.io/npm/v/ofx-qbo-validator.svg)](https://www.npmjs.com/package/ofx-qbo-validator)
+[![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](./LICENSE)
+
 > Zero-dependency, 100% offline validator and auto-repair CLI for **QuickBooks `.QBO`**, **Quicken `.QFX`**, and **OFX 1.x / 2.x** bank statement files.
 > Built to diagnose and fix **QuickBooks Error OL-221 / OL-222**, missing `<INTU.BID>` tags, unescaped SGML characters (`&`, `<`, `>`), and duplicate `<FITID>` hashes without ever uploading financial statements to a third-party server.
 
@@ -28,23 +31,30 @@ Almost every failure comes down to a small set of strict **OFX 1.0.2 SGML** quir
 
 ## Quick Start (Zero Dependencies · Node.js 18+)
 
-Clone the repository and run directly with Node.js — no `npm install` required:
+Run directly with **`npx`** (zero installation) or install globally via npm:
 
 ```bash
-git clone https://github.com/vibeteamX/ofx-qbo-validator.git
-cd ofx-qbo-validator
+# 1. Validate any local .qbo, .qfx, or .ofx file offline
+npx ofx-qbo-validator ./statement.qfx
 
-# 1. Inspect the included broken .QFX sample
-node ./bin/ofx-qbo-validator.mjs ./examples/broken-ol221.qfx
-
-# 2. Auto-repair into a clean, QuickBooks-ready .QBO file
-node ./bin/ofx-qbo-validator.mjs ./examples/broken-ol221.qfx --fix --bid 10898 --out ./repaired.qbo
+# 2. Auto-repair into a clean QuickBooks-ready .QBO file
+npx ofx-qbo-validator ./statement.qfx --fix --bid 10898 --out ./repaired.qbo
 
 # 3. Output machine-readable JSON (great for CI / bookkeeping pipelines)
-node ./bin/ofx-qbo-validator.mjs ./examples/broken-ol221.qfx --json
+npx ofx-qbo-validator ./statement.qfx --json
 
 # 4. Print the built-in INTU.BID reference table
-node ./bin/ofx-qbo-validator.mjs --list-bids
+npx ofx-qbo-validator --list-bids
+```
+
+Or install as a project dependency / clone from source:
+
+```bash
+npm install ofx-qbo-validator
+# or run from source:
+git clone https://github.com/vibeteamX/ofx-qbo-validator.git
+cd ofx-qbo-validator
+node ./bin/ofx-qbo-validator.mjs ./examples/broken-ol221.qfx
 ```
 
 ### Example Output on `examples/broken-ol221.qfx`
